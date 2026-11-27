@@ -22,4 +22,4 @@ Este proyecto aplica la rama descendente de la **Metodología en V** para planif
 
 ## Infografía: Rama Descendente del Modelo en V
 
-![Infografía Metodología en V](./infografia_vmodel.png)
+![Infografía Metodología en V](./infografia_vmodel.png.jpg)
