@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio - Aplicacion Web Django</title>
+</head>
+<body>
+    <h1>Panel Principal — Desarrollo de Aplicaciones I</h1>
+
+    <!-- Renderizado condicional segun el estado de autenticacion y rol del usuario -->
+    {% if user.is_authenticated %}
+        <p>Bienvenido, <strong>{{ user.username }}</strong> | Rol activo: <strong>{{ role|title }}</strong></p>
+
+        {% if role == 'administrador' %}
+            <section>
+                <h2>Panel de Administrador</h2>
+                <p>Acceso total a configuracion, gestion de usuarios y <a href="/admin/">Django Admin</a>.</p>
+            </section>
+        {% elif role == 'gestor' %}
+            <section>
+                <h2>Panel de Gestor</h2>
+                <p>Acceso a supervision operativa y gestion de contenidos.</p>
+            </section>
+        {% else %}
+            <section>
+                <h2>Panel de Usuario Registrado</h2>
+                <p>Acceso a consulta de datos y perfil personal.</p>
+            </section>
+        {% endif %}
+
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Cerrar sesion</button>
+        </form>
+    {% else %}
+        <!-- Vista publica para usuarios no autenticados (Visitante) -->
+        <section>
+            <h2>Modo Visitante</h2>
+            <p>Inicia sesion o crea una cuenta para acceder a las funciones segun tu rol.</p>
+            <a href="{% url 'login' %}">Iniciar sesion</a> |
+            <a href="{% url 'register' %}">Registrarse</a>
+        </section>
+    {% endif %}
+</body>
+</html>
